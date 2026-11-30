@@ -1,0 +1,42 @@
+.types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.types span {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 2px solid rgba(0, 0, 0, 0.35);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: #a8a77a;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+[data-type="normal"] { --type: #a8a77a; }
+[data-type="fire"] { --type: #ee8130; }
+[data-type="water"] { --type: #6390f0; }
+[data-type="electric"] { --type: #e5b800; }
+[data-type="grass"] { --type: #5fb83c; }
+[data-type="ice"] { --type: #74cec0; }
+[data-type="fighting"] { --type: #c22e28; }
+[data-type="poison"] { --type: #a33ea1; }
+[data-type="ground"] { --type: #d4b15c; }
+[data-type="flying"] { --type: #8f7cdd; }
+[data-type="psychic"] { --type: #f95587; }
+[data-type="bug"] { --type: #95a51a; }
+[data-type="rock"] { --type: #b6a136; }
+[data-type="ghost"] { --type: #735797; }
+[data-type="dragon"] { --type: #6f35fc; }
+[data-type="dark"] { --type: #705746; }
+[data-type="steel"] { --type: #9a9ab8; }
+[data-type="fairy"] { --type: #d685ad; }
+
+.types span[data-type] {
+    background: var(--type);
+}

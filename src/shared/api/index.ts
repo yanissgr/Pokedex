@@ -1,1 +1,1 @@
-export { default as api } from './client'
+export { api, commentsApi } from './client'

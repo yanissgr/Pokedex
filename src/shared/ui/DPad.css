@@ -1,0 +1,65 @@
+.dpad {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(3, var(--dpad-cell, 38px));
+    grid-template-rows: repeat(3, var(--dpad-cell, 38px));
+    filter: drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+.dpad > * {
+    background: #1c3a2c;
+}
+
+.dpad-up { grid-area: 1 / 2; border-radius: 5px 5px 0 0; }
+.dpad-left { grid-area: 2 / 1; border-radius: 5px 0 0 5px; }
+.dpad-center { grid-area: 2 / 2; }
+.dpad-right { grid-area: 2 / 3; border-radius: 0 5px 5px 0; }
+.dpad-down { grid-area: 3 / 2; border-radius: 0 0 5px 5px; }
+
+.dpad-center::before {
+    content: "";
+    display: block;
+    width: 30%;
+    height: 30%;
+    margin: 35%;
+    border-radius: 50%;
+    border: 2px solid #0e2018;
+}
+
+.dpad-left > *,
+.dpad-right > * {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    border-radius: inherit;
+}
+
+.dpad-left > *::before,
+.dpad-right > *::before {
+    content: "";
+    border: 7px solid transparent;
+}
+
+.dpad-left > *::before { border-right-color: #6aa58a; margin-right: 7px; }
+.dpad-right > *::before { border-left-color: #6aa58a; margin-left: 7px; }
+
+.dpad-left > :is(a, button):not(:disabled):hover,
+.dpad-right > :is(a, button):not(:disabled):hover {
+    background: #2a5444;
+}
+
+.dpad-left > :is(a, button):not(:disabled):hover::before { border-right-color: #fff; }
+.dpad-right > :is(a, button):not(:disabled):hover::before { border-left-color: #fff; }
+
+.dpad-left > :is(a, button):active,
+.dpad-right > :is(a, button):active {
+    transform: translateY(2px);
+}
+
+.dpad :disabled::before,
+.dpad span::before {
+    opacity: 0.25;
+}

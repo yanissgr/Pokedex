@@ -1,0 +1,37 @@
+.stat-keys {
+    display: contents;
+}
+
+.stat-key {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    padding: 2px 6px 4px;
+    text-align: left;
+}
+
+.stat-key dt {
+    font-size: clamp(0.85rem, 1.9vh, 1.05rem);
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-key dd {
+    font-size: clamp(1.2rem, 3vh, 1.7rem);
+    line-height: 1;
+}
+
+.stat-key .stat-bar {
+    height: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stat-key .stat-bar span {
+    display: block;
+    height: 100%;
+    background: #fff;
+}

@@ -1,3 +1,8 @@
 export { default as PokeCard } from './ui/PokeCard'
 export { default as PokeSprite } from './ui/PokeSprite'
+export { default as StatKeys } from './ui/StatKeys'
+export { default as TypeBadges } from './ui/TypeBadges'
+export { formatNumber } from './lib/formatNumber'
+export { formatMeasure } from './lib/translations'
+export { getPokemon, getFrenchAbilities } from './api/getPokemon'
 export type { Pokemon, PokemonType, PokemonListResponse } from './model/types'

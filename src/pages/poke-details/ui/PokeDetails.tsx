@@ -1,70 +1,96 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { api } from "../../../shared/api"
-import "./PokeDetails.css"
-import { Commentaires } from "../../../features/comments"
-import { PokeSprite } from "../../../entities/pokemon"
+import { POKEMON_MAX_ID, POKEMON_PER_PAGE } from "../../../shared/config"
+import { DPad } from "../../../shared/ui"
+import { CommentForm, CommentList } from "../../../features/comments"
+import { formatMeasure, getFrenchAbilities, getPokemon, PokeSprite, StatKeys } from "../../../entities/pokemon"
 import type { Pokemon } from "../../../entities/pokemon"
+import { PokedexLayout } from "../../../widgets/pokedex-layout"
+import "./PokeDetails.css"
+
+interface DetailsResult {
+    id: string
+    pokemon: Pokemon | null
+    abilities: string[]
+    error: string
+}
 
 function PokeDetails() {
-    const { id } = useParams()
-    const [pokemon, setPokemon] = useState<Pokemon | null>(null)
-    const [error, setError] = useState("")
+    const { id = "" } = useParams()
+    const [result, setResult] = useState<DetailsResult | null>(null)
 
     useEffect(() => {
         const controller = new AbortController()
-        setPokemon(null)
-        setError("")
 
-        api.get<Pokemon>(`/${id}`, { signal: controller.signal })
-            .then(({ data }) => {
-                if (!controller.signal.aborted) setPokemon(data)
+        getPokemon(`/${id}`, controller.signal)
+            .then(async (pokemon) => {
+                const abilities = await getFrenchAbilities(pokemon, controller.signal)
+                setResult({ id, pokemon, abilities, error: "" })
             })
             .catch(() => {
-                if (!controller.signal.aborted) setError("Erreur de chargement.")
+                if (!controller.signal.aborted) setResult({ id, pokemon: null, abilities: [], error: "Erreur de chargement." })
             })
 
         return () => controller.abort()
     }, [id])
 
+    const current = result?.id === id ? result : null
+    const pokemon = current?.pokemon ?? null
+    const numericId = Number(id)
+    const listPage = Number.isInteger(numericId) && numericId > 0 ? Math.ceil(numericId / POKEMON_PER_PAGE) : 1
+
     return (
-        <main className="poke-details" data-type={pokemon?.types[0]?.type.name}>
-            <Link id="back-link" to="/">
-                ← Retour au Pokédex
-            </Link>
-            {error ? <p role="alert">{error}</p> : !pokemon ? (
-                <p role="status">Chargement…</p>
-            ) : (
+        <PokedexLayout
+            title={pokemon ? `Fiche de ${pokemon.frenchName}` : "Fiche Pokémon"}
+            type={pokemon?.types[0]?.type.name}
+            screen={
+                current?.error ? (
+                    <p className="screen-message" role="alert">{current.error}</p>
+                ) : !pokemon ? (
+                    <p className="screen-message" role="status">Chargement…</p>
+                ) : (
+                    <PokeSprite pokemon={pokemon} />
+                )
+            }
+            controls={
                 <>
-                    <div id="details">
-                        <PokeSprite pokemon={pokemon} />
-                        <div id="bottom">
-                            <p><b>Taille</b> : {pokemon.height / 10} m</p>
-                            <p><b>Poids</b> : {pokemon.weight / 10} kg</p>
-                            <p><b>Talents</b> : {pokemon.abilities.map(({ ability }) => ability.name).join(", ")}</p>
-                            <table className="stats">
-                                <caption>Statistiques</caption>
-                                <thead>
-                                    <tr><th scope="col">Statistique</th><th scope="col">Valeur</th></tr>
-                                </thead>
-                                <tbody>
-                                    {pokemon.stats.map(({ stat, base_stat }) => (
-                                        <tr key={stat.name}>
-                                            <th scope="row">{stat.name}</th>
-                                            <td>{base_stat}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <Commentaires />
-
+                    <p className="lcd">{pokemon ? pokemon.frenchName : "…"}</p>
+                    <DPad
+                        left={numericId > 1
+                            ? <Link to={`/pokeDetails/${numericId - 1}`} aria-label="Pokémon précédent" />
+                            : <span aria-hidden="true" />}
+                        right={numericId < POKEMON_MAX_ID
+                            ? <Link to={`/pokeDetails/${numericId + 1}`} aria-label="Pokémon suivant" />
+                            : <span aria-hidden="true" />}
+                    />
                 </>
-
-            )}
-        </main>
+            }
+            display={
+                <>
+                    <Link className="back-link" to={`/?page=${listPage}`}>← Retour au Pokédex</Link>
+                    {pokemon && current && (
+                        <>
+                            <dl className="display-infos">
+                                <dt>Taille</dt><dd>{formatMeasure(pokemon.height, "m")}</dd>
+                                <dt>Poids</dt><dd>{formatMeasure(pokemon.weight, "kg")}</dd>
+                                <dt>Talents</dt><dd>{current.abilities.join(", ")}</dd>
+                            </dl>
+                            <CommentList pokemonId={pokemon.id} />
+                        </>
+                    )}
+                </>
+            }
+            keys={
+                pokemon
+                    ? <StatKeys stats={pokemon.stats} />
+                    : Array.from({ length: 10 }, (_, index) => <span className="blue-key" key={index} aria-hidden="true" />)
+            }
+            bottom={
+                pokemon
+                    ? <CommentForm pokemonId={pokemon.id} />
+                    : <><span className="rect" /><span className="rect" /></>
+            }
+        />
     )
 }
 

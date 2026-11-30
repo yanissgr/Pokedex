@@ -1,25 +1,21 @@
 import './App.css'
-import { Routes, Route } from 'react-router-dom'
-import { Link } from 'react-router-dom'
-import { Home } from '../pages/home'
-import { PokeDetails } from '../pages/poke-details'
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import { CommentsProvider } from '../features/comments'
+
+const Home = lazy(() => import('../pages/home').then(module => ({ default: module.Home })))
+const PokeDetails = lazy(() => import('../pages/poke-details').then(module => ({ default: module.PokeDetails })))
 
 function App() {
-  
   return (
-    <>
-      <nav className="main-nav">
-        <ul>
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/pokeDetails/1">Pokémon Details</Link></li>
-        </ul>
-      </nav>
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/pokeDetails/:id" element={<PokeDetails />} />
-      </Routes>
-    </>
+    <CommentsProvider>
+      <Suspense fallback={<p className="app-loading" role="status">Chargement…</p>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/pokeDetails/:id" element={<PokeDetails />} />
+        </Routes>
+      </Suspense>
+    </CommentsProvider>
   )
 }
 

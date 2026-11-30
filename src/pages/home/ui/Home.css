@@ -1,10 +1,38 @@
-body {
-    background-image: url("../../../shared/assets/fond.jpg");
+.poke-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 10px;
+    padding: 10px;
 }
 
-#list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 30px;
+.display-preview {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 14px;
+}
+
+.display-preview img {
+    width: clamp(72px, 14vh, 120px);
+    height: auto;
+    image-rendering: pixelated;
+    background: radial-gradient(circle, color-mix(in srgb, var(--type, #3d6) 45%, transparent) 0, transparent 70%);
+}
+
+.display-preview .types {
+    justify-content: flex-start;
+    margin-top: 4px;
+}
+
+.display-preview .display-hint {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .poke-list {
+        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+        gap: 8px;
+        padding: 8px;
+    }
 }

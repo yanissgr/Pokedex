@@ -1,0 +1,72 @@
+.comment-form {
+    display: contents;
+}
+
+.comment-form textarea {
+    flex: 1;
+    resize: none;
+    font-family: var(--font-lcd);
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--lcd-light);
+    padding: 6px 10px;
+}
+
+.comment-form textarea::placeholder {
+    color: #5f9d7c;
+}
+
+.comment-form textarea[aria-invalid] {
+    outline: 2px solid #ff6b6b;
+}
+
+.comment-form button {
+    flex: 0 0 34%;
+    font-family: var(--font-lcd);
+    font-size: 1.4rem;
+    color: var(--lcd-light);
+}
+
+.comment-form button:not(:disabled):hover {
+    background: #2a5444;
+}
+
+.comment-form button:disabled {
+    color: #5f9d7c;
+}
+
+.comment-list h2 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    border-top: 1px dashed #3d6;
+    padding-top: 6px;
+    margin-top: 8px;
+}
+
+.comment-list ul {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.comment-list li {
+    border-left: 3px solid var(--red);
+    padding-left: 8px;
+}
+
+.comment-list time {
+    font-size: 0.95rem;
+    opacity: 0.6;
+}
+
+.comment-list p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-list .comment-empty {
+    border: 0;
+    padding: 0;
+    opacity: 0.6;
+}
